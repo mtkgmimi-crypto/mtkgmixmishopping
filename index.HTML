@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUXE SHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --card: #1c1c1c;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --white: #f5f0e8;
+      --muted: #888;
+      --border: #2a2a2a;
+      --red: #e05252;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 68px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      color: var(--gold); letter-spacing: 3px; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-right { display: flex; gap: 20px; align-items: center; }
+    .cart-btn {
+      background: var(--gold); color: #000;
+      border: none; padding: 8px 20px; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+      font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cart-btn:hover { background: var(--gold-light); }
+    .cart-count {
+      background: var(--red); color: #fff;
+      border-radius: 50%; width: 18px; height: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 120px 40px 60px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.03;
+      background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; text-align: center; max-width: 800px; }
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px; font-weight: 500;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem); font-weight: 900;
+      line-height: 1.05; margin-bottom: 24px;
+      opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-sub {
+      color: var(--muted); font-size: 1.1rem; line-height: 1.7;
+      max-width: 500px; margin: 0 auto 40px;
+      opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-cta {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-primary {
+      background: var(--gold); color: #000;
+      border: none; padding: 14px 36px; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      border: 1px solid var(--border); padding: 14px 36px; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* CATEGORIES */
+    .section { padding: 80px 40px; max-width: 1300px; margin: 0 auto; }
+    .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 48px; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700;
+    }
+    .section-title span { color: var(--gold); }
+    .view-all {
+      color: var(--gold); font-size: 0.8rem; letter-spacing: 2px;
+      text-transform: uppercase; cursor: pointer; font-weight: 500;
+      background: none; border: none; transition: opacity 0.2s;
+    }
+    .view-all:hover { opacity: 0.7; }
+
+    .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .category-card {
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 32px 24px; text-align: center; cursor: pointer;
+      transition: all 0.25s; background: var(--card);
+      position: relative; overflow: hidden;
+    }
+    .category-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .category-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .category-card:hover::before { opacity: 1; }
+    .category-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+    .category-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 6px;
+    }
+    .category-count { color: var(--muted); font-size: 0.8rem; }
+
+    /* PRODUCTS */
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+    .product-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 4px; overflow: hidden; cursor: pointer;
+      transition: all 0.3s; position: relative;
+    }
+    .product-card:hover { border-color: var(--gold); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+
+    .product-img {
+      width: 100%; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative; overflow: hidden;
+    }
+    .product-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--red); color: #fff;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+    }
+    .product-badge.new { background: var(--gold); color: #000; }
+    .product-wishlist {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(0,0,0,0.6); border: 1px solid var(--border);
+      color: var(--muted); width: 32px; height: 32px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+    }
+    .product-wishlist:hover, .product-wishlist.active { color: var(--red); border-color: var(--red); }
+
+    .product-info { padding: 20px; }
+    .product-category { color: var(--gold); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .product-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 1px; }
+    .rating-count { color: var(--muted); font-size: 0.75rem; }
+    .product-price { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .price-current { font-size: 1.2rem; font-weight: 700; color: var(--white); }
+    .price-old { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; }
+    .add-to-cart {
+      width: 100%; background: transparent; color: var(--gold);
+      border: 1px solid var(--gold); padding: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+      font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      cursor: pointer; border-radius: 2px; transition: all 0.2s;
+    }
+    .add-to-cart:hover { background: var(--gold); color: #000; }
+    .add-to-cart.added { background: var(--gold); color: #000; }
+
+    /* SEARCH BAR */
+    .search-section {
+      background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 40px;
+    }
+    .search-inner { max-width: 700px; margin: 0 auto; }
+    .search-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; text-align: center; margin-bottom: 20px;
+    }
+    .search-label span { color: var(--gold); }
+    .search-bar {
+      display: flex; gap: 0;
+      border: 1px solid var(--border); border-radius: 2px; overflow: hidden;
+    }
+    .search-bar input {
+      flex: 1; background: var(--card); border: none; outline: none;
+      color: var(--white); font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; padding: 14px 20px;
+    }
+    .search-bar input::placeholder { color: var(--muted); }
+    .search-bar button {
+      background: var(--gold); color: #000; border: none;
+      padding: 14px 28px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer; transition: background 0.2s;
+    }
+    .search-bar button:hover { background: var(--gold-light); }
+
+    /* CART SIDEBAR */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-sidebar {
+      position: fixed; top: 0; right: -420px; bottom: 0; width: 420px;
+      background: var(--surface); border-left: 1px solid var(--border);
+      z-index: 201; transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+      display: flex; flex-direction: column;
+    }
+    .cart-sidebar.open { right: 0; }
+    .cart-header {
+      padding: 28px 32px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-header h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+    .cart-close {
+      background: none; border: none; color: var(--muted);
+      font-size: 1.2rem; cursor: pointer; transition: color 0.2s;
+    }
+    .cart-close:hover { color: var(--white); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 24px 32px; }
+    .cart-empty { text-align: center; color: var(--muted); padding: 60px 0; }
+    .cart-empty .cart-empty-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+    .cart-item {
+      display: flex; gap: 16px; padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item-img {
+      width: 60px; height: 60px; background: var(--card);
+      border-radius: 2px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; }
+    .cart-item-price { color: var(--gold); font-size: 0.85rem; font-weight: 700; }
+    .cart-item-qty {
+      display: flex; align-items: center; gap: 10px; margin-top: 8px;
+    }
+    .qty-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--white); width: 24px; height: 24px;
+      border-radius: 2px; cursor: pointer; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .qty-btn:hover { border-color: var(--gold); }
+    .qty-num { font-size: 0.85rem; min-width: 20px; text-align: center; }
+    .cart-item-remove {
+      background: none; border: none; color: var(--muted);
+      cursor: pointer; font-size: 0.8rem; align-self: flex-start;
+      transition: color 0.2s;
+    }
+    .cart-item-remove:hover { color: var(--red); }
+    .cart-footer { padding: 24px 32px; border-top: 1px solid var(--border); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 20px; }
+    .cart-total span:first-child { color: var(--muted); }
+    .cart-total span:last-child { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+    .checkout-btn {
+      width: 100%; background: var(--gold); color: #000;
+      border: none; padding: 16px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; cursor: pointer; border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .checkout-btn:hover { background: var(--gold-light); }
+
+    /* BANNER */
+    .banner {
+      background: var(--gold); color: #000;
+      text-align: center; padding: 16px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 60px 40px 32px;
+    }
+    .footer-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand { }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--gold); letter-spacing: 3px; margin-bottom: 16px; }
+    .footer-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
+    .footer-col h4 { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 700; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { max-width: 1300px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { color: var(--muted); font-size: 0.8rem; }
+    .footer-pay { display: flex; gap: 8px; }
+    .pay-badge { background: var(--card); border: 1px solid var(--border); padding: 4px 10px; border-radius: 2px; font-size: 0.7rem; color: var(--muted); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--card); border: 1px solid var(--gold);
+      color: var(--white); padding: 14px 24px; border-radius: 4px;
+      font-size: 0.85rem; font-weight: 500; z-index: 300;
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast span { color: var(--gold); }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px;
+    }
+    .filter-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); padding: 8px 20px; border-radius: 2px;
+      font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;
+      cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.07); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section { padding: 60px 20px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .cart-sidebar { width: 100%; right: -100%; }
+      .hero { padding: 100px 20px 60px; }
+      .search-section { padding: 32px 20px; }
+      footer { padding: 40px 20px 24px; }
+    }
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Product background colors */
+    .bg-1 { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+    .bg-2 { background: linear-gradient(135deg, #1a2e1a, #162116); }
+    .bg-3 { background: linear-gradient(135deg, #2e1a1a, #211616); }
+    .bg-4 { background: linear-gradient(135deg, #1a1a1a, #252525); }
+    .bg-5 { background: linear-gradient(135deg, #2e2a1a, #211e16); }
+    .bg-6 { background: linear-gradient(135deg, #1a2a2e, #162021); }
+    .bg-7 { background: linear-gradient(135deg, #2a1a2e, #1e1621); }
+    .bg-8 { background: linear-gradient(135deg, #1e1e2e, #181826); }
+  </style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner">✦ Free shipping on orders above ₹999 &nbsp;|&nbsp; Use code LUXE10 for 10% off ✦</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Luxe</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#deals">Deals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ New Collection 2025 ✦</p>
+    <h1 class="hero-title">Shop The <span>Finest</span><br>Things In Life</h1>
+    <p class="hero-sub">Discover curated products across fashion, electronics, home decor and more. Luxury made accessible.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <button class="btn-secondary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Browse Categories</button>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-inner">
+    <h2 class="search-label">Find What You're <span>Looking For</span></h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products, brands, categories..." oninput="filterProducts()"/>
+      <button onclick="filterProducts()">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-header">
+    <h2 class="section-title">Shop by <span>Category</span></h2>
+    <button class="view-all">View All →</button>
+  </div>
+  <div class="categories">
+    <div class="category-card" onclick="filterByCategory('Electronics')">
+      <span class="category-icon">📱</span>
+      <div class="category-name">Electronics</div>
+      <div class="category-count">24 Products</div>
+    </div>
+    <div class="category-card" onclick="filterByCategory('Fashion')">
+      <span class="category-icon">👗</span>
+      <div class="category-name">Fashion</div>
+      <div class="category-count">38 Products</div>
+    </div>
+    <div class="category-card" onclick="filterByCategory('Home')">
+      <span class="category-icon">🏠</span>
+      <div class="category-name">Home & Living</div>
+      <div class="category-count">19 Products</div>
+    </div>
+    <div class="category-card" onclick="filterByCategory('Beauty')">
+      <span class="category-icon">💄</span>
+      <div class="category-name">Beauty</div>
+      <div class="category-count">31 Products</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-header">
+    <h2 class="section-title">Featured <span>Products</span></h2>
+    <button class="view-all">View All →</button>
+  </div>
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" onclick="filterByCategory('All', this)">All</button>
+    <button class="filter-btn" onclick="filterByCategory('Electronics', this)">Electronics</button>
+    <button class="filter-btn" onclick="filterByCategory('Fashion', this)">Fashion</button>
+    <button class="filter-btn" onclick="filterByCategory('Home', this)">Home & Living</button>
+    <button class="filter-btn" onclick="filterByCategory('Beauty', this)">Beauty</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">LUXE</div>
+      <p class="footer-desc">Your premium destination for curated lifestyle products. We bring you the finest items from around the world, delivered to your doorstep.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Sale</a></li>
+        <li><a href="#">Collections</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 LUXE SHOP. All rights reserved.</p>
+    <div class="footer-pay">
+      <span class="pay-badge">VISA</span>
+      <span class="pay-badge">Mastercard</span>
+      <span class="pay-badge">UPI</span>
+      <span class="pay-badge">PayPal</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✦ <span id="toastMsg"></span> added to cart</div>
+
+<script>
+  const products = [
+    { id:1, name:"Wireless Earbuds Pro", category:"Electronics", price:1999, oldPrice:2999, rating:4.5, reviews:128, emoji:"🎧", bg:"bg-1", badge:"Sale" },
+    { id:2, name:"Smart Watch Series X", category:"Electronics", price:8999, oldPrice:12999, rating:4.8, reviews:256, emoji:"⌚", bg:"bg-2", badge:"Sale" },
+    { id:3, name:"Premium Silk Dress", category:"Fashion", price:3499, oldPrice:null, rating:4.6, reviews:89, emoji:"👗", bg:"bg-3", badge:"New" },
+    { id:4, name:"Leather Handbag", category:"Fashion", price:5999, oldPrice:7999, rating:4.7, reviews:64, emoji:"👜", bg:"bg-4", badge:"Sale" },
+    { id:5, name:"Aroma Diffuser Set", category:"Home", price:1299, oldPrice:null, rating:4.4, reviews:112, emoji:"🕯️", bg:"bg-5", badge:"New" },
+    { id:6, name:"Luxury Perfume 100ml", category:"Beauty", price:4599, oldPrice:5999, rating:4.9, reviews:203, emoji:"🌸", bg:"bg-6", badge:"Sale" },
+    { id:7, name:"Bluetooth Speaker", category:"Electronics", price:2499, oldPrice:3499, rating:4.3, reviews:175, emoji:"🔊", bg:"bg-7", badge:"Sale" },
+    { id:8, name:"Sunglasses UV400", category:"Fashion", price:1799, oldPrice:null, rating:4.5, reviews:92, emoji:"🕶️", bg:"bg-8", badge:"New" },
+  ];
+
+  let cart = [];
+  let wishlist = new Set();
+  let activeFilter = 'All';
+
+  function renderProducts(list) {
+    const grid = document.getElementById('productsGrid');
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-family:'Playfair Display',serif;font-size:1.2rem;">No products found 😔</div>`;
+      return;
+    }
+    grid.innerHTML = list.map(p => `
+      <div class="product-card" id="pc-${p.id}">
+        <div class="product-img ${p.bg}">
+          <span>${p.emoji}</span>
+          ${p.badge ? `<span class="product-badge ${p.badge==='New'?'new':''}">${p.badge}</span>` : ''}
+          <button class="product-wishlist ${wishlist.has(p.id)?'active':''}" onclick="toggleWishlist(${p.id},this)" title="Wishlist">♥</button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">${p.category}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-rating">
+            <span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span>
+            <span class="rating-count">(${p.reviews})</span>
+          </div>
+          <div class="product-price">
+            <span class="price-current">₹${p.price.toLocaleString()}</span>
+            ${p.oldPrice ? `<span class="price-old">₹${p.oldPrice.toLocaleString()}</span>` : ''}
+          </div>
+          <button class="add-to-cart" id="btn-${p.id}" onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterProducts() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    let list = products;
+    if (activeFilter !== 'All') list = list.filter(p => p.category === activeFilter);
+    if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+    renderProducts(list);
+  }
+
+  function filterByCategory(cat, btn) {
+    activeFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    filterProducts();
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(c => c.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ ...product, qty: 1 });
+    updateCart();
+    showToast(product.name);
+    const btn = document.getElementById('btn-' + id);
+    if (btn) { btn.textContent = '✓ Added'; btn.classList.add('added'); setTimeout(() => { btn.textContent = 'Add to Cart'; btn.classList.remove('added'); }, 1500); }
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(c => c.id !== id);
+    updateCart();
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) removeFromCart(id);
+    else updateCart();
+  }
+
+  function updateCart() {
+    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const count = cart.reduce((s, c) => s + c.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString();
+    const itemsEl = document.getElementById('cartItems');
+    const footerEl = document.getElementById('cartFooter');
+    if (!cart.length) {
+      itemsEl.innerHTML = `<div class="cart-empty"><span class="cart-empty-icon">🛒</span><p>Your cart is empty</p></div>`;
+      footerEl.style.display = 'none';
+    } else {
+      footerEl.style.display = 'block';
+      itemsEl.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <div class="cart-item-img">${c.emoji}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${c.name}</div>
+            <div class="cart-item-price">₹${c.price.toLocaleString()}</div>
+            <div class="cart-item-qty">
+              <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+              <span class="qty-num">${c.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+            </div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${c.id})">✕</button>
+        </div>
+      `).join('');
+    }
+  }
+
+  function toggleWishlist(id, btn) {
+    if (wishlist.has(id)) { wishlist.delete(id); btn.classList.remove('active'); }
+    else { wishlist.add(id); btn.classList.add('active'); }
+  }
+
+  function toggleCart() {
+    document.getElementById('cartSidebar').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('open');
+  }
+
+  function showToast(name) {
+    document.getElementById('toastMsg').textContent = name;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function checkout() {
+    if (!cart.length) return;
+    alert('🎉 Order placed successfully!\nTotal: ₹' + cart.reduce((s,c)=>s+c.price*c.qty,0).toLocaleString() + '\nThank you for shopping with LUXE!');
+    cart = [];
+    updateCart();
+    toggleCart();
+  }
+
+  // Init
+  renderProducts(products);
+  updateCart();
+</script>
+</body>
+</html>
